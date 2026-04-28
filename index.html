@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Task Manager | Ідеальне виконання · Варіант 4 (відмінно)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <div class="app-header">
+        <h1>Task Manager</h1>
+        <p class="subtitle">Відмінно · Варіант 4 · Нотифікації + черга + CustomEvent</p>
+    </div>
+
+    <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фільтри задач">
+            <button class="filter-btn active" data-filter="all">Всі</button>
+            <button class="filter-btn" data-filter="active">Активні</button>
+            <button class="filter-btn" data-filter="completed">Виконані</button>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Пошук задач...">
+        </div>
+    </div>
+
+    <div class="add-task-form">
+        <input type="text" id="taskTitleInput" placeholder="Нова задача (макс. 100 символів)" maxlength="100">
+        <button id="addTaskBtn">+ Додати</button>
+        <div class="char-counter"><span id="charCount">0</span> / 100 (залишилось: <span id="charRemaining">100</span>)</div>
+    </div>
+
+    <div class="task-list-container">
+        <ul id="taskList" class="task-list" role="list" aria-label="Список задач">
+            <!-- Динамічне наповнення -->
+        </ul>
+    </div>
+
+    <div class="app-footer">
+        <div class="stats" aria-live="polite">
+            <span>Всього: <strong id="totalCount">0</strong></span>
+            <span>Активних: <strong id="activeCount">0</strong></span>
+            <span>Виконано: <strong id="completedCount">0</strong></span>
+        </div>
+        <div class="footer-buttons">
+            <button id="clearCompletedBtn" class="clear-completed">Очистити виконані</button>
+            <button id="resetExamplesBtn" class="reset-examples">Скинути приклади (12 задач)</button>
+        </div>
+    </div>
+    <div class="footer-link">
+        <a href="#" class="back-link">← На головну</a>
+    </div>
+</div>
+<div id="notificationContainer" class="notification-container" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
